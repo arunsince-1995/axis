@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const events = [
@@ -40,26 +40,77 @@ const events = [
   },
 ];
 
+const RevealLine = ({ progress, index, y, width, children }) => {
+  const start = index * 0.2;
+  const range = [start, start + 0.4];
+  const opacity = useTransform(progress, range, [0, 1]);
+  const lift = useTransform(progress, range, [36, 0]);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.g style={reduceMotion ? {} : { opacity, y: lift }}>
+      <text x="744" y={y} textLength={width} lengthAdjust="spacingAndGlyphs">
+        {children}
+      </text>
+    </motion.g>
+  );
+};
+
 const Portfolio = () => {
+  const headingRef = React.useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: headingRef,
+    offset: ["center 110%", "center 52%"],
+  });
+
   return (
     <section
       id="portfolio"
-      className="relative bg-black py-24 md:py-32 border-t border-[#1a1a1a]"
+      className="relative bg-black pb-24 md:pb-32 border-t border-[#1a1a1a]"
       data-testid="portfolio-section"
     >
-      <div className="container-axiz">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-          <div>
-            <div className="flex items-center gap-3 mb-5">
-              <span className="h-px w-10 bg-[#F05A26]" />
-              <span className="overline">Recent Work · Selected</span>
-            </div>
-            <h2 className="font-display uppercase font-black text-white text-5xl md:text-6xl lg:text-7xl leading-[0.9] tracking-tight">
-              WHAT WE BUILD <br />
-              <span className="text-[#FFCB05]">SPEAKS LOUDER</span> THAN WHAT WE SAY.
-            </h2>
-          </div>
-          <a href="#contact" className="btn-ghost-axiz self-start">
+      <h2 ref={headingRef} className="relative">
+        <span className="sr-only">What we build speaks louder than what we say</span>
+        <img
+          src="/images/Reaching Hands Over a Glowing Horizon.webp"
+          alt=""
+          width="1488"
+          height="1057"
+          loading="lazy"
+          className="block w-full h-auto"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1488 1057"
+          className="absolute inset-0 w-full h-full font-display font-black"
+        >
+          <defs>
+            {/* Match the orange disc in the original image coordinates. */}
+            <radialGradient id="portfolio-lettering" gradientUnits="userSpaceOnUse" cx="732" cy="534" r="247">
+              <stop offset="100%" stopColor="white" stopOpacity="0" />
+              <stop offset="100%" stopColor="white" />
+            </radialGradient>
+          </defs>
+          <g
+            textAnchor="middle"
+            fontSize="102"
+            fill="url(#portfolio-lettering)"
+            stroke="white"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          >
+            <RevealLine progress={scrollYProgress} index={0} y={402} width={1040}>WHAT WE BUILD</RevealLine>
+            <RevealLine progress={scrollYProgress} index={1} y={510} width={1120}>SPEAKS LOUDER</RevealLine>
+            <RevealLine progress={scrollYProgress} index={2} y={618} width={374}>THAN</RevealLine>
+            <RevealLine progress={scrollYProgress} index={3} y={726} width={914}>WHAT WE SAY</RevealLine>
+          </g>
+        </svg>
+      </h2>
+
+      <div className="container-axiz pt-12">
+        <div className="flex flex-wrap items-center justify-between gap-6 mb-10">
+          <span className="overline">Recent Work · Selected</span>
+          <a href="#contact" className="btn-ghost-axiz">
             Request Full Deck
             <ArrowUpRight size={14} />
           </a>

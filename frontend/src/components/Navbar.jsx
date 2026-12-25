@@ -27,8 +27,8 @@ const Navbar = () => {
 
   const LinkEl = ({ link, mobile = false, onClick }) => {
     const cls = mobile
-      ? "text-white uppercase tracking-[0.25em] text-sm font-semibold"
-      : "link-axiz text-xs uppercase tracking-[0.25em] font-semibold text-white/80 hover:text-white";
+      ? "text-white uppercase tracking-[0.25em] text-base font-semibold"
+      : "link-axiz text-sm uppercase tracking-[0.25em] font-semibold text-white/80 hover:text-white";
     const testId = mobile
       ? `nav-link-mobile-${link.label.toLowerCase()}`
       : `nav-link-${link.label.toLowerCase()}`;
@@ -72,12 +72,12 @@ const Navbar = () => {
       data-testid="navbar"
     >
       <div className="container-axiz flex items-center justify-between h-20">
-        <Link to="/" className="text-white" data-testid="navbar-logo">
-          <img src="/images/Logo atypo Black.png" alt="Axiz Logo" className="h-6 md:h-8 object-contain invert" />
+        <Link to="/" className="flex h-6 md:h-8 aspect-[3509/934] items-center overflow-hidden" data-testid="navbar-logo">
+          <img src="/white logo.png" alt="Axiz Logo" className="w-full h-auto" />
         </Link>
 
         {/* Desktop links */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-10">
           {links.map((l) => (
             <LinkEl key={l.label} link={l} />
           ))}
@@ -85,7 +85,7 @@ const Navbar = () => {
 
         <a
           href={a("contact")}
-          className="hidden md:inline-flex btn-primary-axiz"
+          className="hidden lg:inline-flex btn-primary-axiz"
           data-testid="navbar-cta"
         >
           Start a Project
@@ -93,7 +93,7 @@ const Navbar = () => {
 
         <button
           aria-label="Toggle menu"
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           onClick={() => setOpen((v) => !v)}
           data-testid="navbar-mobile-toggle"
         >
@@ -109,7 +109,7 @@ const Navbar = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="md:hidden overflow-hidden bg-black border-t border-[#1a1a1a]"
+            className="lg:hidden overflow-hidden bg-black border-t border-[#1a1a1a]"
             data-testid="navbar-mobile-menu"
           >
             <div className="container-axiz py-6 flex flex-col gap-5">

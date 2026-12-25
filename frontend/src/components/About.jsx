@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 const ABOUT_IMG =
-  "https://static.prod-images.emergentagent.com/jobs/a6a7cb56-1198-4bc5-b728-ce9bef106cca/images/840ab8357c1f30ea110e80dfcd437d15c361df897600772ca52f5606762e0729.png";
+  "/images/Moody Orange-Lit Networking Event.webp";
 
 const About = () => {
   return (
@@ -73,15 +73,14 @@ const About = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.83, 0, 0.17, 1] }}
-          className="lg:col-span-5 relative"
+          className="lg:col-span-5 relative lg:left-4"
         >
           <div className="relative aspect-[3/4] overflow-hidden">
             <img
               src={ABOUT_IMG}
               alt="AXIZ team backstage at corporate event"
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           </div>
           {/* Floating stat */}
           <div className="absolute -bottom-8 -left-8 bg-[#F05A26] text-white p-6 hidden md:block max-w-[220px]">

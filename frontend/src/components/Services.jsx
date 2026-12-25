@@ -14,48 +14,56 @@ import {
 const services = [
   {
     icon: Layers,
+    hoverImage: "/images/Fortinet Booth in Golden Exhibition Light.webp",
     title: "Exhibition Booths & Shell Schemes",
     desc: "Custom Booth Construction · Shell Scheme Booths · Exhibition Build-Up",
     span: "md:col-span-2",
   },
   {
     icon: Sparkles,
+    hoverImage: "/images/Event Production.webp",
     title: "Event Production",
     desc: "Product Launches · Conferences · Award Nights",
     span: "md:col-span-1",
   },
   {
     icon: Speaker,
+    hoverImage: "/images/AV & Technical Production.webp",
     title: "AV & Technical Production",
     desc: "Professional Audio · Lighting · Sound Systems · Technical Support",
     span: "md:col-span-1",
   },
   {
     icon: Monitor,
+    hoverImage: "/images/AxizPro Waves on a Grand Stage.webp",
     title: "LED & Digital Displays",
     desc: "LED Screen Rental · Digital Displays · Video Walls",
     span: "md:col-span-2",
   },
   {
     icon: Megaphone,
+    hoverImage: "/images/Modern Orange-Lit Expo Pavilion at Dusk.webp",
     title: "Brand Activations & Roadshows",
     desc: "Brand Experiences · Promotional Activations · Roadshows",
     span: "md:col-span-2",
   },
   {
     icon: Store,
+    hoverImage: "/images/Mall Kiosks & Retail Displays.webp",
     title: "Mall Kiosks & Retail Displays",
     desc: "Custom Kiosks · Promotional Counters · Retail Installations",
     span: "md:col-span-1",
   },
   {
     icon: Box,
+    hoverImage: "/images/3D Projection Mapping.webp",
     title: "3D Projection Mapping",
     desc: "Architectural Mapping · Immersive Visuals · Projection Experiences",
     span: "md:col-span-1",
   },
   {
     icon: Palette,
+    hoverImage: "/images/Event Branding & Signage.webp",
     title: "Event Branding & Signage",
     desc: "Event Graphics · Backdrops · Signage · Branding Production",
     span: "md:col-span-2",
@@ -102,9 +110,18 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: (idx % 3) * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-                className={`group relative bg-black border border-[#1f1f1f] hover:border-[#F05A26] p-8 md:p-10 transition-all duration-500 overflow-hidden ${s.span}`}
+                className={`group relative isolate bg-black border border-[#1f1f1f] hover:border-[#F05A26] p-8 md:p-10 transition-all duration-500 overflow-hidden ${s.span}`}
                 data-testid={`service-card-${idx}`}
               >
+                {s.hoverImage && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    style={{
+                      backgroundImage: `linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 90%)), url("${s.hoverImage}")`,
+                    }}
+                  />
+                )}
                 {/* Accent corner with Icon */}
                 <div className="absolute top-0 right-0 w-12 h-12 md:w-16 md:h-16 border-l border-b border-[#1f1f1f] group-hover:border-[#F05A26] transition-colors flex items-center justify-center">
                   <Icon
