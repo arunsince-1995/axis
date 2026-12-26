@@ -1,0 +1,83 @@
+.contact-page {
+  position: relative;
+  min-height: 100svh;
+  background: black;
+  color: white;
+}
+
+.contact-art {
+  width: min(100%, 142svh);
+  margin: auto;
+  padding: max(5rem, min(12.8vw, 18.2svh)) 0 min(13vw, 18.5svh) 0;
+  background-position: min(2vw, 2.84svh) top;
+  background-size: 105% auto;
+  background-repeat: no-repeat;
+  container-type: inline-size;
+}
+
+.contact-art h1 {
+  width: 52.7%;
+  margin-left: 39.2%;
+}
+
+.contact-art address {
+  display: grid;
+  gap: .8em;
+  margin: 4.2% 0 0 39.5%;
+  font-size: max(17px, 1.9cqw);
+  font-style: normal;
+  font-weight: 300;
+}
+
+.contact-art address > * {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  width: fit-content;
+}
+
+.contact-art address a:hover {
+  color: #f05a26;
+}
+
+.contact-art address svg {
+  width: 1.45em;
+  height: 1.45em;
+  padding: .28em;
+  color: black;
+  background: #f05a26;
+  border-radius: 50%;
+  stroke-width: 1.6;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .contact-art {
+    background-size: 149% auto;
+    background-position: -13vw top;
+    padding: max(5rem, 26vw) 0 7rem;
+  }
+
+  .contact-art h1 {
+    width: 58%;
+    margin-left: 38%;
+  }
+
+  .contact-art address {
+    margin: 35vw auto 0;
+    width: fit-content;
+    font-size: clamp(18px, 4.8vw, 26px);
+  }
+}
+
+.contact-field {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid #555;
+  padding: .75rem 0;
+}
+
+.contact-field:focus {
+  outline: none;
+  border-color: #f05a26;
+}

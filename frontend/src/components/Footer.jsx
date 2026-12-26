@@ -11,26 +11,26 @@ const Footer = () => {
               Got a brief? <br />
               <span className="text-[#F05A26]">Let's talk production.</span>
             </h3>
-            <a href="#contact" className="btn-primary-axiz mt-8">
+            <a href="/#contact" className="btn-primary-axiz mt-8">
               Start a Project
               <ArrowUpRight size={16} />
             </a>
           </div>
 
           <FooterCol title="Studio">
-            <FooterLink href="#about">About</FooterLink>
-            <FooterLink href="#services">Services</FooterLink>
-            <FooterLink href="#portfolio">Work</FooterLink>
-            <FooterLink href="#contact">Careers</FooterLink>
+            <FooterLink href="/#about">About</FooterLink>
+            <FooterLink href="/#services">Services</FooterLink>
+            <FooterLink href="/#portfolio">Work</FooterLink>
+            <FooterLink href="/#contact">Careers</FooterLink>
           </FooterCol>
 
           <FooterCol title="Capabilities">
-            <FooterLink href="#services">Exhibition Booths</FooterLink>
-            <FooterLink href="#services">Event Production</FooterLink>
-            <FooterLink href="#services">AV & Technical</FooterLink>
-            <FooterLink href="#services">LED & Digital Displays</FooterLink>
-            <FooterLink href="#services">Brand Activations</FooterLink>
-            <FooterLink href="#services">3D Projection Mapping</FooterLink>
+            <FooterLink href="/#services">Exhibition Booths</FooterLink>
+            <FooterLink href="/#services">Event Production</FooterLink>
+            <FooterLink href="/#services">AV & Technical</FooterLink>
+            <FooterLink href="/#services">LED & Digital Displays</FooterLink>
+            <FooterLink href="/#services">Brand Activations</FooterLink>
+            <FooterLink href="/#services">3D Projection Mapping</FooterLink>
           </FooterCol>
 
           <FooterCol title="Connect">

@@ -12,6 +12,7 @@ import Stats from "./components/Stats";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ContactPage from './pages/ContactPage';
 import ServicesPage from "./pages/ServicesPage";
 
 import Lenis from "lenis";
@@ -108,6 +109,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
     </BrowserRouter>
   );

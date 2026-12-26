@@ -15,7 +15,7 @@ const Navbar = () => {
     { label: "Services", href: "/services", isRoute: true },
     { label: "About", href: a("about"), isRoute: false },
     { label: "Clients", href: a("clients"), isRoute: false },
-    { label: "Contact", href: a("contact"), isRoute: false },
+    { label: "Contact", href: "/contact", isRoute: true },
     { label: "Work", href: a("portfolio"), isRoute: false },
   ];
 
