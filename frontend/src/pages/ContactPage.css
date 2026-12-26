@@ -1,15 +1,14 @@
 .contact-page {
   position: relative;
-  min-height: 100svh;
   background: black;
   color: white;
 }
 
 .contact-art {
-  width: min(100%, 142svh);
+  width: min(100%, 115svh);
   margin: auto;
-  padding: max(5rem, min(12.8vw, 18.2svh)) 0 min(13vw, 18.5svh) 0;
-  background-position: min(2vw, 2.84svh) top;
+  padding: max(5.5rem, min(11vw, 13svh)) 0 min(11vw, 13svh);
+  background-position: min(2vw, 2.3svh) top;
   background-size: 105% auto;
   background-repeat: no-repeat;
   container-type: inline-size;
@@ -52,9 +51,9 @@
 
 @media (max-aspect-ratio: 1/1) {
   .contact-art {
-    background-size: 149% auto;
-    background-position: -13vw top;
-    padding: max(5rem, 26vw) 0 7rem;
+    background-size: 130% auto;
+    background-position: -10vw top;
+    padding: max(5.5rem, 22vw) 0 5rem;
   }
 
   .contact-art h1 {
@@ -63,7 +62,7 @@
   }
 
   .contact-art address {
-    margin: 35vw auto 0;
+    margin: 29vw auto 0;
     width: fit-content;
     font-size: clamp(18px, 4.8vw, 26px);
   }
