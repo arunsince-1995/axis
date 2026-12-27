@@ -1,7 +1,9 @@
+"use client";
+
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ArrowDownLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
@@ -20,6 +22,7 @@ const SERVICES = [
   },
   {
     title: "Event Production",
+    href: "/services/event-production",
     tagline: "Product Launches · Conferences · Award Nights",
     desc: "Full-scale corporate event production — from high-energy keynote stages to prestigious gala nights and global product reveals.",
     images: [
@@ -31,6 +34,7 @@ const SERVICES = [
   },
   {
     title: "AV & Technical Production",
+    href: "/services/av-technical-production",
     tagline: "Professional Audio · Lighting · Sound Systems · Technical Support",
     desc: "Touring-grade sound systems, intelligent lighting rigs, and certified audiovisual technicians ensuring flawless live execution.",
     images: [
@@ -42,6 +46,7 @@ const SERVICES = [
   },
   {
     title: "LED & Digital Displays",
+    href: "/services/led-digital-displays",
     tagline: "LED Screen Rental · Digital Displays · Video Walls",
     desc: "High-resolution indoor and outdoor LED screen rentals, seamless curved video walls, and high-brightness digital display installations.",
     images: [
@@ -53,6 +58,7 @@ const SERVICES = [
   },
   {
     title: "Brand Activations & Roadshows",
+    href: "/services/brand-activations-roadshows",
     tagline: "Brand Experiences · Promotional Activations · Roadshows",
     desc: "Interactive brand spaces, multi-stop nationwide roadshows, and immersive pop-ups designed to engage consumers and generate viral reach.",
     images: [
@@ -64,6 +70,7 @@ const SERVICES = [
   },
   {
     title: "Mall Kiosks & Retail Displays",
+    href: "/services/mall-kiosks-retail-displays",
     tagline: "Custom Kiosks · Promotional Counters · Retail Installations",
     desc: "Eye-catching mall kiosks, luxury retail fixtures, and durable promotional counters engineered for high-traffic public venues.",
     images: [
@@ -75,6 +82,7 @@ const SERVICES = [
   },
   {
     title: "3D Projection Mapping",
+    href: "/services/3d-projection-mapping",
     tagline: "Architectural Mapping · Immersive Visuals · Projection Experiences",
     desc: "Turn iconic facades, indoor sets, and physical structures into dynamic, animated spectacles with high-lumen laser projection mapping.",
     images: [
@@ -146,7 +154,7 @@ const ServicesHero = () => {
           className="flex items-center gap-3 mb-8"
         >
           <Link
-            to="/"
+            href="/"
             className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-white/60 hover:text-[#F05A26] transition-colors"
             data-testid="services-back-home"
           >
@@ -236,7 +244,7 @@ const ServiceBlock = ({ title, href, tagline, desc, images, index }) => {
         <div className="relative flex justify-between items-start gap-4">
           <h2 className="font-display uppercase font-black text-white text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95]">
             {href ? (
-              <Link to={href} className="hover:underline after:absolute after:inset-0">
+              <Link href={href} className="hover:underline after:absolute after:inset-0">
                 {title}
               </Link>
             ) : title}

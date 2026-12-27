@@ -1,0 +1,152 @@
+.work-tour {
+  --brand: #f05a26;
+  height: calc(100svh + var(--stops) * 72svh);
+  background: #090909;
+  color: white;
+}
+.work-room {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#070707, #22201f 40%, #171514 79%, #090909);
+}
+.work-floor {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 94 Q50 68.5 100 68 V101 H0Z' fill='%23101010' stroke='%23f05a26' stroke-width='.22'/%3E%3C/svg%3E") center/100% 100%;
+  filter: drop-shadow(0 -3px 9px #ff5a1faa);
+}
+.work-wall > * {
+  position: absolute;
+  top: 46%;
+  width: min(32vw, 66svh);
+  transform-origin: center;
+}
+.work-wall > *::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -50svh -27%;
+  background: radial-gradient(ellipse closest-side, #ffe1c53b, transparent);
+  pointer-events: none;
+}
+.work-intro { left: 27%; transform: translate(-50%,-50%); width: 36vw; }
+.work-intro h1 {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 6.2vw;
+  line-height: 1;
+  letter-spacing: -.055em;
+  margin: 18px 0 28px;
+}
+.work-intro .overline, .work-dialog .overline, .exhibit b { color: var(--brand); }
+.work-intro button, .tour-bar, .work-dialog button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: .15em;
+  font-weight: 600;
+}
+.work-intro button svg { color: var(--brand); }
+.exhibit { visibility: hidden; }
+.exhibit img {
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  box-shadow: -8px 10px 25px #0009, -4px 2px 0 #343130;
+}
+.exhibit span {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(14px,1.25vw,24px);
+  background: #111;
+  padding: 8px 14px;
+  border-left: 2px solid var(--brand);
+  transition: background .25s;
+}
+.exhibit:hover span, .exhibit:focus-visible span { background: var(--brand); }
+.exhibit:is(:hover,:focus-visible) b { color: white; }
+.exhibit .reflection {
+  position: absolute;
+  top: var(--mirror);
+  transform: scaleY(-1);
+  opacity: .29;
+  filter: blur(4px);
+  mask-image: linear-gradient(transparent,black);
+  pointer-events: none;
+}
+.tour-bar {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 5svh 5vw 4svh;
+  background: linear-gradient(transparent,#000b);
+  font-variant-numeric: tabular-nums;
+}
+.tour-line { flex: 1; height: 2px; background: #ffffff30; margin-inline: 1vw; }
+.tour-line::before { content: ""; display: block; background: var(--brand); height: 100%; transform: scaleX(var(--progress)); transform-origin: left; }
+.tour-bar button, .work-dialog button[aria-label] {
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fff6;
+}
+.tour-bar button:disabled { opacity: .35; }
+.tour-bar button:enabled:hover, .work-dialog button:hover, .work-intro button:hover { color: var(--brand); }
+.work-dialog {
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: white;
+  padding: 6vh 5vw;
+  overflow: auto;
+}
+.work-dialog[open] { display: grid; grid-template-columns: 1fr minmax(320px,27vw); gap: 3vw; align-items: center; }
+.work-dialog::backdrop { background: #090909eb; backdrop-filter: blur(14px); }
+.work-dialog img {
+  width: 100%;
+  max-height: 86svh;
+  object-fit: contain;
+  transform-origin: top left;
+}
+.work-dialog article {
+  background: #1a1918;
+  padding: clamp(20px,2vw,42px);
+  border-top: 3px solid var(--brand);
+  animation: panel-enter .55s ease-out;
+}
+@keyframes panel-enter { from { opacity: 0; transform: translateY(22px); } }
+.work-dialog h2 { font-size: clamp(32px,3vw,64px); line-height: 1; font-weight: 900; text-transform: uppercase; margin: 24px 0 14px; }
+.work-dialog p { color: #ccc; font-size: 15px; line-height: 1.6; }
+.work-dialog dl { margin: 24px 0; border-bottom: 1px solid #fff2; }
+.work-dialog dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; border-top: 1px solid #fff2; padding: 14px 0; font-size: 14px; text-align: right; }
+.work-dialog dt { font-size: 10px; text-transform: uppercase; letter-spacing: .15em; color: #aaa; }
+body:has(.work-dialog[open]) { overflow: hidden; }
+@media (max-width: 759px) {
+  .work-floor { background: linear-gradient(transparent 79%,var(--brand) 79.1%,#121212 79.4%); }
+  .work-wall > * { width: 76vw; }
+  .work-intro h1 { font-size: 14vw; }
+  .exhibit img { aspect-ratio: 4/5; max-height: 40svh; }
+  .tour-bar { font-size: 9px; gap: 8px; letter-spacing: .08em; }
+  .work-dialog[open] { grid-template-columns: 100%; padding: 4vw; align-content: safe center; gap: 0; }
+  .work-dialog img { max-height: 38svh; }
+  .work-dialog h2 { margin-top: 12px; }
+  .work-dialog dl { margin: 16px 0; }
+  .work-dialog dl div { padding: 9px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-dialog article { animation: none; }
+}

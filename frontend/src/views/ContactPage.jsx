@@ -1,5 +1,7 @@
-import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+"use client";
+
+import React from "react";
+import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import ContactForm from '../components/ContactForm';
 import Navbar from "../components/Navbar";
@@ -7,10 +9,6 @@ import Footer from "../components/Footer";
 import "./ContactPage.css";
 
 export default function ContactPage() {
-  useEffect(() => {
-    document.title = "Contact Us | AXIZ Production";
-  }, []);
-
   return (
     <>
       <Navbar />
@@ -33,7 +31,7 @@ export default function ContactPage() {
               <span><MapPin aria-hidden="true" />Qatar-Riyad-Europe</span>
             </address>
           </div>
-          <Link to="/" aria-label="AXIZ home" className="absolute bottom-6 right-6 w-14 hover:opacity-80">
+          <Link href="/" aria-label="AXIZ home" className="absolute bottom-6 right-6 w-14 hover:opacity-80">
             <svg viewBox="0 0 56 50" aria-hidden="true">
               <path fill="white" d="M0 49 28 1 56 49H45L28 20 11 49Z"/>
               <path fill="#f58224" d="M0 49Q21 22 55 31Q28 30 11 49Z"/>

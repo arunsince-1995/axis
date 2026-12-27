@@ -170,3 +170,27 @@
     transition: none;
   }
 }
+
+@media (min-width: 900px) {
+  .production-services .booth-card[data-active="false"] .booth-title {
+    font-size: 1.65cqw;
+  }
+}
+
+@media (max-width: 899px) {
+  .production-services .booth-card {
+    height: 165px;
+  }
+
+  .production-services .booth-card[data-active="true"] {
+    height: calc(265px + min(39cqw, 280px));
+  }
+
+  .production-services .booth-title {
+    font-size: clamp(17px, 5cqw, 26px);
+  }
+
+  .production-services .booth-card[data-active="true"] .booth-title {
+    max-width: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -25,6 +25,7 @@ const services = [
     icon: Sparkles,
     hoverImage: "/images/Event Production.webp",
     title: "Event Production",
+    href: "/services/event-production",
     desc: "Product Launches · Conferences · Award Nights",
     span: "md:col-span-1",
   },
@@ -32,6 +33,7 @@ const services = [
     icon: Speaker,
     hoverImage: "/images/AV & Technical Production.webp",
     title: "AV & Technical Production",
+    href: "/services/av-technical-production",
     desc: "Professional Audio · Lighting · Sound Systems · Technical Support",
     span: "md:col-span-1",
   },
@@ -39,6 +41,7 @@ const services = [
     icon: Monitor,
     hoverImage: "/images/AxizPro Waves on a Grand Stage.webp",
     title: "LED & Digital Displays",
+    href: "/services/led-digital-displays",
     desc: "LED Screen Rental · Digital Displays · Video Walls",
     span: "md:col-span-2",
   },
@@ -46,6 +49,7 @@ const services = [
     icon: Megaphone,
     hoverImage: "/images/Modern Orange-Lit Expo Pavilion at Dusk.webp",
     title: "Brand Activations & Roadshows",
+    href: "/services/brand-activations-roadshows",
     desc: "Brand Experiences · Promotional Activations · Roadshows",
     span: "md:col-span-2",
   },
@@ -53,6 +57,7 @@ const services = [
     icon: Store,
     hoverImage: "/images/Mall Kiosks & Retail Displays.webp",
     title: "Mall Kiosks & Retail Displays",
+    href: "/services/mall-kiosks-retail-displays",
     desc: "Custom Kiosks · Promotional Counters · Retail Installations",
     span: "md:col-span-1",
   },
@@ -60,6 +65,7 @@ const services = [
     icon: Box,
     hoverImage: "/images/3D Projection Mapping.webp",
     title: "3D Projection Mapping",
+    href: "/services/3d-projection-mapping",
     desc: "Architectural Mapping · Immersive Visuals · Projection Experiences",
     span: "md:col-span-1",
   },
@@ -141,7 +147,7 @@ const Services = () => {
 
                 <h3 className="font-display uppercase text-2xl md:text-3xl font-black text-white mb-4 leading-tight">
                   {s.href ? (
-                    <Link to={s.href} className="after:absolute after:inset-0">
+                    <Link href={s.href} className="after:absolute after:inset-0">
                       {s.title}
                     </Link>
                   ) : s.title}

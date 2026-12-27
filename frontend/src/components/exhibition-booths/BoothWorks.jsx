@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import "./BoothWorks.css";
 
 // Placeholder clients until the project credits are confirmed.
-const projects = [
+const boothProjects = [
   ["Nova Systems", "Custom booth construction", "exhibition stand 2"],
   ["Orbis Group", "Exhibition build-up", "Modern Orange-Lit Expo Pavilion at Dusk"],
   ["Forma Retail", "Promotional counters", "Mall Kiosks & Retail Displays"],
@@ -40,7 +40,7 @@ function WorkCard({ project, index, position }) {
   );
 }
 
-export default function BoothWorks() {
+export default function BoothWorks({ projects = boothProjects }) {
   const section = useRef(null);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
   const position = useTransform(scrollYProgress, [0, 1], [0, projects.length - 1]);

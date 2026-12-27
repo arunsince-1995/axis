@@ -2,7 +2,7 @@
 import axios from "axios";
 import { ArrowUpRight } from "lucide-react";
 
-const backend = process.env.REACT_APP_BACKEND_URL;
+const backend = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 export default function ContactForm() {
   const [status, setStatus] = useState("idle");

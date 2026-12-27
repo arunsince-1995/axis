@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const isHome = pathname === "/";
 
   // Anchor href helper — if not on home, prepend "/" so it works as full path
@@ -16,7 +17,7 @@ const Navbar = () => {
     { label: "About", href: a("about"), isRoute: false },
     { label: "Clients", href: a("clients"), isRoute: false },
     { label: "Contact", href: "/contact", isRoute: true },
-    { label: "Work", href: a("portfolio"), isRoute: false },
+    { label: "Work", href: "/work", isRoute: true },
   ];
 
   useEffect(() => {
@@ -35,7 +36,7 @@ const Navbar = () => {
     if (link.isRoute) {
       return (
         <Link
-          to={link.href}
+          href={link.href}
           onClick={(e) => {
             if (onClick) onClick(e);
             window.scrollTo(0, 0);
@@ -72,7 +73,7 @@ const Navbar = () => {
       data-testid="navbar"
     >
       <div className="container-axiz flex items-center justify-between h-20">
-        <Link to="/" className="flex h-6 md:h-8 aspect-[3509/934] items-center overflow-hidden" data-testid="navbar-logo">
+        <Link href="/" className="flex h-6 md:h-8 aspect-[3509/934] items-center overflow-hidden" data-testid="navbar-logo">
           <img src="/white logo.png" alt="Axiz Logo" className="w-full h-auto" />
         </Link>
 

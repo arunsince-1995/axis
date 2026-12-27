@@ -20,17 +20,18 @@ const Footer = () => {
           <FooterCol title="Studio">
             <FooterLink href="/#about">About</FooterLink>
             <FooterLink href="/#services">Services</FooterLink>
-            <FooterLink href="/#portfolio">Work</FooterLink>
+            <FooterLink href="/work">Work</FooterLink>
             <FooterLink href="/#contact">Careers</FooterLink>
           </FooterCol>
 
           <FooterCol title="Capabilities">
             <FooterLink href="/services/exhibition-booths">Exhibition Booths</FooterLink>
-            <FooterLink href="/#services">Event Production</FooterLink>
-            <FooterLink href="/#services">AV & Technical</FooterLink>
-            <FooterLink href="/#services">LED & Digital Displays</FooterLink>
-            <FooterLink href="/#services">Brand Activations</FooterLink>
-            <FooterLink href="/#services">3D Projection Mapping</FooterLink>
+            <FooterLink href="/services/event-production">Event Production</FooterLink>
+            <FooterLink href="/services/av-technical-production">AV & Technical</FooterLink>
+            <FooterLink href="/services/led-digital-displays">LED & Digital Displays</FooterLink>
+            <FooterLink href="/services/brand-activations-roadshows">Brand Activations &amp; Roadshows</FooterLink>
+            <FooterLink href="/services/mall-kiosks-retail-displays">Mall Kiosks &amp; Retail Displays</FooterLink>
+            <FooterLink href="/services/3d-projection-mapping">3D Projection Mapping</FooterLink>
           </FooterCol>
 
           <FooterCol title="Connect">

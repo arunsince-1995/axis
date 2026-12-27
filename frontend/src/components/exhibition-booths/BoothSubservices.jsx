@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import "./BoothSubservices.css";
 
-const services = [
+const boothServices = [
   {
     title: "Custom Booth Construction",
     tone: "dark",
@@ -21,13 +21,13 @@ const services = [
   },
 ];
 
-export default function BoothSubservices() {
+export default function BoothSubservices({ services = boothServices, heading = "Booth services" }) {
   const [active, setActive] = useState(0);
 
   return (
     <section className="container-axiz py-16 md:py-24" aria-labelledby="booth-services">
       <h2 id="booth-services" className="overline mb-8 flex items-center gap-3">
-        <span className="h-px w-10 bg-current" /> Booth services
+        <span className="h-px w-10 bg-current" /> {heading}
       </h2>
       <div className="booth-cards">
         {services.map(({ title, tone, images }, index) => (
@@ -56,7 +56,7 @@ export default function BoothSubservices() {
             </h3>
             <div id={`booth-details-${index}`} aria-hidden={active !== index}>
               <Link
-                to="/contact"
+                href="/contact"
                 tabIndex={active === index ? 0 : -1}
                 className="booth-enquiry"
                 aria-label={`Enquire about ${title}`}

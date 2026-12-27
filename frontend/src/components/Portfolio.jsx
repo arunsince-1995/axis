@@ -110,8 +110,8 @@ const Portfolio = () => {
       <div className="container-axiz pt-12">
         <div className="flex flex-wrap items-center justify-between gap-6 mb-10">
           <span className="overline">Recent Work · Selected</span>
-          <a href="#contact" className="btn-ghost-axiz">
-            Request Full Deck
+          <a href="/work" className="btn-ghost-axiz">
+            View work by client
             <ArrowUpRight size={14} />
           </a>
         </div>
