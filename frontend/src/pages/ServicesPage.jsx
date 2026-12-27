@@ -7,9 +7,10 @@ import Footer from "../components/Footer";
 
 const SERVICES = [
   {
-    title: "Exhibition Booths & Shell Schemes",
-    tagline: "Custom Booth Construction · Shell Scheme Booths · Exhibition Build-Up",
-    desc: "Bespoke exhibition stands, custom booth fabrication, and modular shell scheme builds designed for impact, traffic flow, and seamless on-site assembly.",
+    title: "Exhibition Booths",
+    href: "/services/exhibition-booths",
+    tagline: "Custom Booth Construction · Booth Design · Exhibition Build-Up",
+    desc: "Bespoke exhibition stands, custom booth fabrication, and on-site installation designed for impact, traffic flow, and product visibility.",
     images: [
       "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
@@ -220,7 +221,7 @@ const ServicesIntro = () => {
 };
 
 /* ---------- Service Block ---------- */
-const ServiceBlock = ({ title, tagline, desc, images, index }) => {
+const ServiceBlock = ({ title, href, tagline, desc, images, index }) => {
   const isAccent = index % 2 === 1;
 
   return (
@@ -232,9 +233,13 @@ const ServiceBlock = ({ title, tagline, desc, images, index }) => {
     >
       <div className="container-axiz flex flex-col gap-8 md:gap-10">
         {/* Top Header */}
-        <div className="flex justify-between items-start gap-4">
+        <div className="relative flex justify-between items-start gap-4">
           <h2 className="font-display uppercase font-black text-white text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95]">
-            {title}
+            {href ? (
+              <Link to={href} className="hover:underline after:absolute after:inset-0">
+                {title}
+              </Link>
+            ) : title}
           </h2>
           <div className="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/20 md:border-2 flex items-center justify-center text-white shrink-0 hover:bg-white hover:text-black transition-colors cursor-pointer">
             <ArrowDownLeft className="w-5 h-5 md:w-6 md:h-6" />

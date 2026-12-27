@@ -25,7 +25,7 @@ const Footer = () => {
           </FooterCol>
 
           <FooterCol title="Capabilities">
-            <FooterLink href="/#services">Exhibition Booths</FooterLink>
+            <FooterLink href="/services/exhibition-booths">Exhibition Booths</FooterLink>
             <FooterLink href="/#services">Event Production</FooterLink>
             <FooterLink href="/#services">AV & Technical</FooterLink>
             <FooterLink href="/#services">LED & Digital Displays</FooterLink>

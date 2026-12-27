@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -15,8 +16,9 @@ const services = [
   {
     icon: Layers,
     hoverImage: "/images/Fortinet Booth in Golden Exhibition Light.webp",
-    title: "Exhibition Booths & Shell Schemes",
-    desc: "Custom Booth Construction · Shell Scheme Booths · Exhibition Build-Up",
+    title: "Exhibition Booths",
+    href: "/services/exhibition-booths",
+    desc: "Custom Booth Construction · Booth Design · Exhibition Build-Up",
     span: "md:col-span-2",
   },
   {
@@ -138,7 +140,11 @@ const Services = () => {
                 </div>
 
                 <h3 className="font-display uppercase text-2xl md:text-3xl font-black text-white mb-4 leading-tight">
-                  {s.title}
+                  {s.href ? (
+                    <Link to={s.href} className="after:absolute after:inset-0">
+                      {s.title}
+                    </Link>
+                  ) : s.title}
                 </h3>
                 <p className="text-white/60 text-sm md:text-base leading-relaxed">
                   {s.desc}

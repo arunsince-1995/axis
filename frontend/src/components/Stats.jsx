@@ -64,8 +64,8 @@ const Stats = () => {
                     <Icon size={38} strokeWidth={1.6} />
                   </div>
 
-                  <h3 className="font-display uppercase font-black text-2xl sm:text-3xl lg:text-[1.75rem] xl:text-3xl 2xl:text-4xl tracking-tight leading-none mb-4 whitespace-nowrap">
-                    <span className="text-gradient-brand font-display uppercase font-black whitespace-nowrap">{item.title}</span>
+                  <h3 className="font-display uppercase text-2xl md:text-3xl font-black text-white mb-4 leading-tight">
+                    {item.title}
                   </h3>
                 </div>
 
