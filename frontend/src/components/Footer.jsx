@@ -56,8 +56,8 @@ const Footer = () => {
         {/* Massive brand text */}
         <div className="py-14 select-none flex justify-center">
           <div className="flex justify-center px-8 py-8 md:p-12">
-            <div className="flex w-full max-w-[939px] aspect-[3509/934] items-center overflow-hidden">
-              <img src="/white logo.png" alt="Axiz Logo" className="w-full h-auto" />
+            <div className="flex w-full max-w-[939px] aspect-[3/1] bg-white items-center overflow-hidden">
+              <img src="/images/Black AXIZ Productions logo with orange swoosh (1).png" alt="AXIZ Productions" className="w-full h-auto" />
             </div>
           </div>
         </div>
